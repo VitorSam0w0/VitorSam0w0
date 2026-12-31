@@ -1,26 +1,78 @@
-name: Desenhar o README
+name: Renderizar o README
 
 on:
   push:
     branches: [main]
-    paths: ["perfil/gerar.py"]
+    paths: ["perfil/cena.py", "perfil/montar.py", "perfil/tempos.py", ".github/workflows/perfil.yml"]
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: renderizar-readme
+  cancel-in-progress: true
+
 jobs:
-  desenhar:
+  renderizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        parte: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
     steps:
       - uses: actions/checkout@v4
-      - run: python3 perfil/gerar.py
-      - name: Salvar se mudou
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Instalar Blender e fontes
         run: |
-          git add perfil/*.svg
+          sudo apt-get update -q
+          sudo apt-get install -yq fonts-inter fonts-dejavu-core libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0
+          pip install -q bpy==5.3.1 numpy pillow scipy
+      - name: Renderizar os quadros desta parte
+        working-directory: perfil
+        run: |
+          mkdir -p quadros
+          python montar.py pagina guia quadros
+          inicio=$((58 + ${{ matrix.parte }} * 15))
+          if [ "${{ matrix.parte }}" = "0" ]; then python cena.py quadros 960 64 40; fi
+          python cena.py quadros 960 64 $(seq $inicio $((inicio + 14)))
+          rm quadros/pagina-guia.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quadros-${{ matrix.parte }}
+          path: perfil/quadros
+          retention-days: 1
+
+  montar:
+    needs: renderizar
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          path: quadros
+          merge-multiple: true
+      - name: Montar os dois temas
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq fonts-inter fonts-dejavu-core
+          pip install -q numpy pillow scipy OpenEXR
+          python perfil/montar.py filme escuro quadros perfil/filme-escuro.webp &
+          python perfil/montar.py filme claro quadros perfil/filme-claro.webp
+          wait
+          ls -la perfil
+      - name: Salvar
+        run: |
+          git add perfil/filme-escuro.webp perfil/filme-claro.webp
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Desenha o README animado"
+          git commit -m "Renderiza o filme do README"
+          git pull --rebase
           git push
