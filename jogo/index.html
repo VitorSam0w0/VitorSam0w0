@@ -270,6 +270,7 @@ const teclas=new Set;addEventListener('keydown',e=>{if(!tela.hidden)return;if(/^
 addEventListener('keyup',e=>{teclas.delete(e.code);if(e.code==='Space')apertado=false});
 addEventListener('blur',()=>{apertado=false;teclas.clear()});
 
+const git=document.createElement('a');git.id='git';git.href='https://github.com/VitorSam0w0';git.textContent='Voltar ao GitHub';git.style.cssText='position:absolute;z-index:2;display:grid;place-items:center;min-height:36px;padding:4px 12px;font-size:15px;background:#1c2c3a;color:#f1e9d2;text-decoration:none;border:2px solid #3d5a6e';$('palco').append(git);const lugarGit=()=>{const r=cv.getBoundingClientRect(),f=r.width/W;git.style.top=r.top+(W<450?100:60)*f+'px';git.style.right=innerWidth-r.right+14*f+'px'};addEventListener('resize',lugarGit);lugarGit();new MutationObserver(()=>git.style.visibility=tela.querySelector('.largo')?'hidden':'').observe(tela,{childList:true});git.onclick=e=>{if(estado!=='jogo')return;e.preventDefault();estado='parado';apertado=false;mostrar('<h1>Sair do jogo?</h1><p>A partida atual vai ser perdida.</p><button id="fica">Continuar jogando</button> <button id="sai" class="sec">Voltar ao GitHub</button>');$('fica').onclick=()=>{tela.hidden=true;estado='jogo'};$('sai').onclick=()=>location.href=git.href};
 let antes=0;
 function quadro(t){const d=Math.min(.033,(t-antes)/1000||0);antes=t;const k=300*d;
  if(teclas.has('ArrowUp'))mira.y-=k;if(teclas.has('ArrowDown'))mira.y+=k;if(teclas.has('ArrowLeft'))mira.x-=k;if(teclas.has('ArrowRight'))mira.x+=k;mira.x=lim(mira.x,0,W);mira.y=lim(mira.y,0,H);
