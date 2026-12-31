@@ -1,4 +1,4 @@
-<div align="center"><picture><source media="(prefers-color-scheme: light)" srcset="perfil/readme-claro.svg"><img width="100%" src="perfil/readme-escuro.svg" alt="Vitor Sam Dias. Faço jogos e encontro bugs. O README racha, um besouro gigante sai de dentro dele, um arqueiro o derrota e a página se conserta."></picture></div>
+<div align="center"><picture><source media="(prefers-color-scheme: light)" srcset="perfil/readme-claro.svg"><img width="100%" src="perfil/readme-escuro.svg" alt="Vitor Per Dias. Faço jogos e encontro bugs. O README racha, um besouro gigante sai de dentro dele, um arqueiro o derrota e a página se conserta."></picture></div>
 <br>
 <!-- Filosofia -->
 <div align="center">
