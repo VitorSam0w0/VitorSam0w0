@@ -1,9 +1,4 @@
-<!-- Jogo: Cace os bugs -->
-<div align="center">
-  <a href="https://vitorsam0w0.github.io/VitorSam0w0/jogo/">
-    <img width="100%" src="jogo/cena.svg" alt="Cace os bugs: jogo de arco em pixel art. Clique para jogar." />
-  </a>
-</div>
+<div align="center"><picture><source media="(prefers-color-scheme: light)" srcset="perfil/readme-claro.svg"><img width="100%" src="perfil/readme-escuro.svg" alt="Vitor Sam Dias. Faço jogos e encontro bugs. O README racha, um besouro gigante sai de dentro dele, um arqueiro o derrota e a página se conserta."></picture></div>
 <br>
 <!-- Filosofia -->
 <div align="center">
